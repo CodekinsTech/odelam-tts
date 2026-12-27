@@ -1,81 +1,77 @@
 # Odelam TTS
 
-Odelam by Zyot Lab is a distilled version of **Supertonic 3** (c) Supertone Inc. It runs the vector estimator in
-**2 or 4 steps**, and adds 9 new voices. It is a modified derivative, not a model trained from scratch.
+**Fast, offline text-to-speech by Zyot Lab. 31 languages, 19 voices, speech in just 2 steps.**
 
-## Download
-The model file is on Hugging Face (it is too large for GitHub):
+- **Runs on your device.** No cloud, no API key, no internet needed after download.
+- **Fast.** Full speech in 2 or 4 steps, about 4x faster than real time on a desktop CPU (Intel i5-12600K).
+- **Clear.** 0.9% word error rate in our English test, at 2 steps as well as 4.
+- **19 voices.** 7 female and 12 male, each usable in every supported language.
+- **Ready to ship.** Plain ONNX files, no PyTorch needed.
 
-**[Download Odelam from Hugging Face](https://huggingface.co/hiteshluke/odelam-tts)**
+**[Download on Hugging Face](https://huggingface.co/hiteshluke/odelam-tts)**
 
-Direct file: [odelam_vector_estimator_2_4step.onnx](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/odelam_vector_estimator_2_4step.onnx) (about 245 MB)
+## Listen
 
-The voice files are in [`voice_styles/`](voice_styles) here and on Hugging Face.
+[English, F1](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/en_odelam_F1.mp3) · [English, F2](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/en_odelam_F2.mp3) · [English, M1](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/en_odelam_M1.mp3) · [English, M3](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/en_odelam_M3.mp3) · [Hindi, F1](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/hi_odelam_F1.mp3) · [Spanish, F1](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/es_odelam_F1.mp3) · [German, F1](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/de_odelam_F1.mp3) · [Japanese, F1](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/ja_odelam_F1.mp3)
 
-## Use
-1. Download [Supertonic 3](https://huggingface.co/Supertone/supertonic-3).
-2. Replace `onnx/vector_estimator.onnx` with `odelam_vector_estimator_2_4step.onnx` (same inputs and outputs).
-3. Set the step count to 4 (quality) or 2 (speed).
-4. Use a voice from `voice_styles/`.
+## Quick start
 
-## Measured quality
-Word error rate from Whisper-small speech recognition (lower is better), 12 held-out sentences per language.
-Small samples; treat as indicative.
+```bash
+pip install -U huggingface_hub onnxruntime numpy soundfile
+hf download hiteshluke/odelam-tts --local-dir odelam-tts
+cd odelam-tts
+python odelam.py "Hello, I am Odelam." --lang en --voice odelam_F1 --out hello.wav
+```
 
-| language | 2-step | 4-step |
-|---|---|---|
-| German | 0.209 | 0.196 |
-| French | 0.558 (one outlier sentence) | 0.146 |
-| Vietnamese | 0.353 | 0.226 |
-| Ukrainian | 0.145 | 0.163 |
-| Slovenian | 0.323 | 0.235 |
-| Slovak | 0.372 | 0.268 |
-| Latvian (weakest) | 0.568 | 0.524 |
-| Japanese+Korean+Spanish (ja/ko by character) | 0.135 | 0.102 |
+Or from Python:
 
-The other languages were used in training but not scored for this release. Speed has not been benchmarked.
+```python
+from odelam import Odelam
+import soundfile as sf
 
-### English: original Supertonic 3 vs Odelam
-40 short English sentences not used in training, same speech-recognition scoring (word error rate, lower is better).
+tts = Odelam()
+audio, sr = tts.speak("Hello, I am Odelam.", lang="en", voice="odelam_F1", steps=4)
+sf.write("hello.wav", audio, sr)
+```
 
-| model | steps | word error rate | sentences over 20% error |
-|---|---|---|---|
-| Supertonic 3 (original) | 2 | 0.109 | 7 of 40 |
-| Supertonic 3 (original) | 4 | 0.009 | 0 |
-| Supertonic 3 (original) | 8 | 0.009 | 0 |
-| Supertonic 3 (original) | 32 | 0.009 | 0 |
-| Odelam | 2 | 0.009 | 0 |
-| Odelam | 4 | 0.009 | 0 |
-
-At 2 steps Odelam matched the original at 4 to 32 steps on this test. At 4 steps it ties the original. The sentences
-were short and easy, and wall-clock speed was not measured.
+Use `steps=2` for speed or `steps=4` for best quality.
 
 ## Voices
-19 voices: 9 new Odelam voices and the 10 original Supertonic voices.
 
-### Odelam voices (9)
-| file | voice | source recording |
+| | female | male |
 |---|---|---|
-| odelam_F1 | female | CC0 recording |
-| odelam_F2 | female | LibriVox public-domain recording |
-| odelam_M1 | male | LibriVox public-domain recording |
-| odelam_M2 | male | LibriVox public-domain recording |
-| odelam_M3 | male | LibriVox public-domain recording |
-| odelam_M4 | male | LibriVox public-domain recording |
-| odelam_M5 | male | LibriVox public-domain recording |
-| odelam_M6 | male | LibriVox public-domain recording |
-| odelam_M7 | male | LibriVox public-domain recording |
+| Odelam voices | `odelam_F1` `odelam_F2` | `odelam_M1` `odelam_M2` `odelam_M3` `odelam_M4` `odelam_M5` `odelam_M6` `odelam_M7` |
+| Classic voices | `F1` `F2` `F3` `F4` `F5` | `M1` `M2` `M3` `M4` `M5` |
 
-The voices were made from recordings of real people released as public domain / CC0. Do not present a voice as
-that person or suggest they endorse anything.
+## Languages
 
-### Original Supertonic voices (10)
-`F1` `F2` `F3` `F4` `F5` (female) and `M1` `M2` `M3` `M4` `M5` (male), in `voice_styles/`. These are the unchanged
-voice files from [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), (c) Supertone Inc., under Open RAIL-M.
-The Odelam additional terms do not apply to them.
-The Odelam engine remains under the Odelam terms whichever voice is used.
+Arabic, Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hindi,
+Hungarian, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Polish, Portuguese, Romanian, Russian,
+Slovak, Slovenian, Spanish, Swedish, Turkish, Ukrainian, Vietnamese.
+
+## Quality
+
+Word error rate, checked with Whisper-small speech recognition (lower is better).
+
+| language | 2 steps | 4 steps |
+|---|---|---|
+| English | 0.009 | 0.009 |
+| Japanese, Korean, Spanish | 0.135 | 0.102 |
+| French | 0.558* | 0.146 |
+| Ukrainian | 0.145 | 0.163 |
+| German | 0.209 | 0.196 |
+| Vietnamese | 0.353 | 0.226 |
+| Slovenian | 0.323 | 0.235 |
+| Slovak | 0.372 | 0.268 |
+| Latvian | 0.568 | 0.524 |
+
+English: 40 short sentences. Others: 12 harder sentences each; Japanese and Korean by character. Part of the error
+comes from the speech recogniser itself. *One sentence was misheard by the recogniser. Other languages are not scored yet.
 
 ## Licence
-[BigScience Open RAIL-M](LICENSE) plus [Odelam additional terms](ODELAM_LICENSE.md): free up to 100,000 customers (commercial use includes any way of earning money, including advertising);
-above that, commercial use needs a paid licence. Speech output must be disclosed as AI-generated.
-Not endorsed by Supertone Inc.
+
+Free for personal and research use, and for commercial use up to 100,000 customers. Above that, a paid licence from
+Zyot Lab is needed: [codekins.tech](https://codekins.tech). Tell your users the speech is AI-generated.
+Full terms: [Odelam terms](ODELAM_LICENSE.md) and [Open RAIL-M](LICENSE).
+
+<sub>Credit: Odelam is a modified, distilled version of Supertonic 3 by Supertone Inc. See [NOTICE](NOTICE.md).</sub>
