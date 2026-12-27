@@ -8,6 +8,8 @@ Modified files (changed by Zyot Lab):
 - odelam_vector_estimator_2_4step.onnx: distilled from the original vector_estimator.onnx into a 2/4-step model.
 - voice_styles/odelam_*.json: new voices derived from Supertonic 3 voice styles, made from public-domain (LibriVox)
   and CC0 recordings of real people. Do not present a voice as that person or suggest they endorse anything.
+  Exception: odelam_F3.json (F1 and F3), odelam_F4.json (F1 and F4) and odelam_F5.json (F3 and F2) are blends of
+  Supertonic 3 voice styles, not real people.
 
 Unchanged Supertonic 3 files (the Odelam additional terms do not apply to these files):
 - onnx/ (duration predictor, text encoder, vocoder, configuration), on Hugging Face

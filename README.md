@@ -1,18 +1,18 @@
 # Odelam TTS
 
-**Fast, offline text-to-speech by Zyot Lab. 31 languages, 19 voices, speech in just 2 steps.**
+**Fast, offline text-to-speech by Zyot Lab. 31 languages, 23 voices, speech in just 2 steps.**
 
 - **Runs on your device.** No cloud, no API key, no internet needed after download.
 - **Fast.** Full speech in 2 or 4 steps, about 4x faster than real time on a desktop CPU (Intel i5-12600K).
 - **Clear.** 0.9% word error rate in our English test, at 2 steps as well as 4.
-- **19 voices.** 7 female and 12 male, each usable in every supported language.
+- **23 voices.** 11 female and 12 male, each usable in every supported language.
 - **Ready to ship.** Plain ONNX files, no PyTorch needed.
 
 **[Download on Hugging Face](https://huggingface.co/hiteshluke/odelam-tts)**
 
 ## Listen
 
-[English, F1](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/en_odelam_F1.mp3) · [English, F2](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/en_odelam_F2.mp3) · [English, M1](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/en_odelam_M1.mp3) · [English, M3](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/en_odelam_M3.mp3) · [Hindi, F1](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/hi_odelam_F1.mp3) · [Spanish, F1](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/es_odelam_F1.mp3) · [German, F1](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/de_odelam_F1.mp3) · [Japanese, F1](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/ja_odelam_F1.mp3)
+[English, F1](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/en_odelam_F1.mp3) · [English, F2](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/en_odelam_F2.mp3) · [English, F3 (Cute)](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/en_odelam_F3.mp3) · [Hindi, F3 (Cute)](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/hi_odelam_F3.mp3) · [English, F6 (Natural)](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/en_odelam_F6.mp3) · [Hindi, F6 (Natural)](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/hi_odelam_F6.mp3) · [English, F4 (Bubbly)](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/en_odelam_F4.mp3) · [Hindi, F4 (Bubbly)](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/hi_odelam_F4.mp3) · [English, F5 (Sweet)](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/en_odelam_F5.mp3) · [Hindi, F5 (Sweet)](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/hi_odelam_F5.mp3) · [English, M1](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/en_odelam_M1.mp3) · [English, M3](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/en_odelam_M3.mp3) · [Hindi, F1](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/hi_odelam_F1.mp3) · [Spanish, F1](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/es_odelam_F1.mp3) · [German, F1](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/de_odelam_F1.mp3) · [Japanese, F1](https://huggingface.co/hiteshluke/odelam-tts/resolve/main/samples/ja_odelam_F1.mp3)
 
 ## Quick start
 
@@ -40,8 +40,10 @@ Use `steps=2` for speed or `steps=4` for best quality.
 
 | | female | male |
 |---|---|---|
-| Odelam voices | `odelam_F1` `odelam_F2` | `odelam_M1` `odelam_M2` `odelam_M3` `odelam_M4` `odelam_M5` `odelam_M6` `odelam_M7` |
+| Odelam voices | `odelam_F1` `odelam_F2` `odelam_F3` `odelam_F4` `odelam_F5` `odelam_F6` | `odelam_M1` `odelam_M2` `odelam_M3` `odelam_M4` `odelam_M5` `odelam_M6` `odelam_M7` |
 | Classic voices | `F1` `F2` `F3` `F4` `F5` | `M1` `M2` `M3` `M4` `M5` |
+
+Styles: `odelam_F3` cute · `odelam_F4` bubbly · `odelam_F5` sweet · `odelam_F6` natural
 
 ## Languages
 
