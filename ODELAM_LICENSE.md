@@ -4,8 +4,8 @@ These terms cover Zyot Lab's modifications (the distilled model and the voice fi
 They are IN ADDITION to the BigScience Open RAIL-M Licence in `LICENSE`, which also applies.
 
 1. **Free use.** Personal, research and non-commercial use is free. Commercial use is free while your product or
-   service that uses Odelam has had 100,000 (1 lakh) or fewer customers/users in total.
-2. **Above 100,000.** Once it passes 100,000 customers/users, commercial use needs a paid commercial licence from
+   service that uses Odelam has had 100,000 or fewer customers/users in total.
+2. **Above 100,000.** Once it passes 100,000 customers/users, commercial use needs a paid commercial licence (an "Enterprise License") from
    Zyot Lab, agreed in writing before continued use. Contact: https://codekins.tech
    The Odelam engine (the distilled model) remains under these terms whichever voice is used with it.
    **Commercial use** includes any product or service that earns money in any way, including advertising.

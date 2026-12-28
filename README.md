@@ -2,7 +2,7 @@
 
 **Fast, offline text-to-speech by Zyot Lab. 31 languages, 23 voices, speech in just 2 steps.**
 
-> **Free for personal use. Free for business up to 100,000 customers. Above that, a paid licence is needed: [codekins.tech](https://codekins.tech).** [Full terms](ODELAM_LICENSE.md)
+> **License:** Free for personal and research use, and for commercial use up to 100,000 users. Need more? Get an [Enterprise License](https://codekins.tech). [Read the full terms](ODELAM_LICENSE.md).
 
 ## [Try the live demo](https://huggingface.co/spaces/hiteshluke/odelam-tts-demo)
 
@@ -78,10 +78,10 @@ Word error rate, checked with Whisper-small speech recognition (lower is better)
 English: 40 short sentences. Others: 12 harder sentences each; Japanese and Korean by character. Part of the error
 comes from the speech recogniser itself. *One sentence was misheard by the recogniser. Other languages are not scored yet.
 
-## Licence
+## License
 
-Free for personal and research use, and for commercial use up to 100,000 customers. Above that, a paid licence from
-Zyot Lab is needed: [codekins.tech](https://codekins.tech). Tell your users the speech is AI-generated.
+Free for personal and research use, and for commercial use up to 100,000 users. Above that, you need an
+[Enterprise License](https://codekins.tech) from Zyot Lab. Tell your users the speech is AI-generated.
 Full terms: [Odelam terms](ODELAM_LICENSE.md) and [Open RAIL-M](LICENSE).
 
 <sub>Credit: Odelam is a modified, distilled version of Supertonic 3 by Supertone Inc. See [NOTICE](NOTICE.md).</sub>
