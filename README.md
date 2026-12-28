@@ -2,6 +2,8 @@
 
 **Fast, offline text-to-speech by Zyot Lab. 31 languages, 23 voices, speech in just 2 steps.**
 
+> **Free for personal use. Free for business up to 1 lakh (100,000) customers. Above that, a paid licence is needed: [codekins.tech](https://codekins.tech).** [Full terms](ODELAM_LICENSE.md)
+
 - **Runs on your device.** No cloud, no API key, no internet needed after download.
 - **Fast.** Full speech in 2 or 4 steps, about 4x faster than real time on a desktop CPU (Intel i5-12600K).
 - **Clear.** 0.9% word error rate in our English test, at 2 steps as well as 4.
