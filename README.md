@@ -2,7 +2,7 @@
 
 **Fast, offline text-to-speech by Zyot Lab. 31 languages, 23 voices, speech in just 2 steps.**
 
-> **Free for personal use. Free for business up to 1 lakh (100,000) customers. Above that, a paid licence is needed: [codekins.tech](https://codekins.tech).** [Full terms](ODELAM_LICENSE.md)
+> **Free for personal use. Free for business up to 100,000 customers. Above that, a paid licence is needed: [codekins.tech](https://codekins.tech).** [Full terms](ODELAM_LICENSE.md)
 
 ## [Try the live demo](https://huggingface.co/spaces/hiteshluke/odelam-tts-demo)
 
