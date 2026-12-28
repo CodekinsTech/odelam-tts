@@ -4,6 +4,12 @@
 
 > **Free for personal use. Free for business up to 1 lakh (100,000) customers. Above that, a paid licence is needed: [codekins.tech](https://codekins.tech).** [Full terms](ODELAM_LICENSE.md)
 
+## [Try the live demo](https://huggingface.co/spaces/hiteshluke/odelam-tts-demo)
+
+Type your own words and hear any of the 23 voices. It runs free in your browser, and your text stays on your device.
+
+[![Odelam TTS: offline text-to-speech. Open the live demo and film](assets/cover.jpg)](https://huggingface.co/spaces/hiteshluke/odelam-tts-demo)
+
 - **Runs on your device.** No cloud, no API key, no internet needed after download.
 - **Fast.** Full speech in 2 or 4 steps, about 4x faster than real time on a desktop CPU (Intel i5-12600K).
 - **Clear.** 0.9% word error rate in our English test, at 2 steps as well as 4.
